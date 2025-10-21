@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "FoodLoop",
+    "slug": "foodloop",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "FoodLoop needs location access to show you nearby food posts and help you tag your posts with location.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "FoodLoop needs location access to show you nearby food posts and help you tag your posts with location.",
+        "NSCameraUsageDescription": "FoodLoop needs camera access to let you take photos of food to share with the community.",
+        "NSPhotoLibraryUsageDescription": "FoodLoop needs photo library access to let you select photos to share with the community."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-location",
+      "expo-camera",
+      "expo-notifications"
+    ]
+  }
+}

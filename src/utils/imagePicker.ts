@@ -57,18 +57,28 @@ export class ImagePickerService {
   /**
    * Launch camera to take a photo
    */
-  static async takePhoto(): Promise<ImagePickerResult | null> {
+  static async takePhoto(options: {
+    allowsEditing?: boolean;
+    aspect?: [number, number];
+    quality?: number;
+  } = {}): Promise<ImagePickerResult | null> {
     try {
       const hasPermission = await this.requestCameraPermissions();
       if (!hasPermission) {
         return null;
       }
 
+      const {
+        allowsEditing = true,
+        aspect = [4, 3], // Default to 4:3 for food photos
+        quality = 0.8,
+      } = options;
+
       const result = await ImagePicker.launchCameraAsync({
         mediaTypes: ImagePicker.MediaTypeOptions.Images,
-        allowsEditing: true,
-        aspect: [1, 1], // Square aspect ratio for profile photos
-        quality: 0.8,
+        allowsEditing,
+        aspect,
+        quality,
       });
 
       if (result.canceled || !result.assets || result.assets.length === 0) {
@@ -91,18 +101,28 @@ export class ImagePickerService {
   /**
    * Launch image picker to select from gallery
    */
-  static async pickFromGallery(): Promise<ImagePickerResult | null> {
+  static async pickFromGallery(options: {
+    allowsEditing?: boolean;
+    aspect?: [number, number];
+    quality?: number;
+  } = {}): Promise<ImagePickerResult | null> {
     try {
       const hasPermission = await this.requestMediaLibraryPermissions();
       if (!hasPermission) {
         return null;
       }
 
+      const {
+        allowsEditing = true,
+        aspect = [4, 3], // Default to 4:3 for food photos
+        quality = 0.8,
+      } = options;
+
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ImagePicker.MediaTypeOptions.Images,
-        allowsEditing: true,
-        aspect: [1, 1], // Square aspect ratio for profile photos
-        quality: 0.8,
+        allowsEditing,
+        aspect,
+        quality,
       });
 
       if (result.canceled || !result.assets || result.assets.length === 0) {
@@ -125,23 +145,35 @@ export class ImagePickerService {
   /**
    * Show image picker options (camera or gallery)
    */
-  static async showImagePickerOptions(): Promise<ImagePickerResult | null> {
+  static async showImagePickerOptions(options: {
+    title?: string;
+    message?: string;
+    allowsEditing?: boolean;
+    aspect?: [number, number];
+    quality?: number;
+  } = {}): Promise<ImagePickerResult | null> {
+    const {
+      title = 'Select Photo',
+      message = 'Choose how you want to select your photo',
+      ...pickerOptions
+    } = options;
+
     return new Promise((resolve) => {
       Alert.alert(
-        'Select Profile Photo',
-        'Choose how you want to select your profile photo',
+        title,
+        message,
         [
           {
             text: 'Camera',
             onPress: async () => {
-              const result = await this.takePhoto();
+              const result = await this.takePhoto(pickerOptions);
               resolve(result);
             },
           },
           {
             text: 'Photo Library',
             onPress: async () => {
-              const result = await this.pickFromGallery();
+              const result = await this.pickFromGallery(pickerOptions);
               resolve(result);
             },
           },
@@ -216,3 +248,51 @@ export class ImagePickerService {
 }
 
 export default ImagePickerService;
+  /**
+ 
+  * Show food post image picker options
+   */
+  static async showFoodPostImagePicker(): Promise<ImagePickerResult | null> {
+    return this.showImagePickerOptions({
+      title: 'Add Food Photo',
+      message: 'Share a delicious photo of your food',
+      allowsEditing: true,
+      aspect: [4, 3], // Good aspect ratio for food photos
+      quality: 0.9, // Higher quality for food posts
+    });
+  }
+
+  /**
+   * Show profile image picker options
+   */
+  static async showProfileImagePicker(): Promise<ImagePickerResult | null> {
+    return this.showImagePickerOptions({
+      title: 'Select Profile Photo',
+      message: 'Choose your profile photo',
+      allowsEditing: true,
+      aspect: [1, 1], // Square for profile photos
+      quality: 0.8,
+    });
+  }
+
+  /**
+   * Take food photo with optimal settings
+   */
+  static async takeFoodPhoto(): Promise<ImagePickerResult | null> {
+    return this.takePhoto({
+      allowsEditing: true,
+      aspect: [4, 3],
+      quality: 0.9,
+    });
+  }
+
+  /**
+   * Pick food photo from gallery with optimal settings
+   */
+  static async pickFoodPhotoFromGallery(): Promise<ImagePickerResult | null> {
+    return this.pickFromGallery({
+      allowsEditing: true,
+      aspect: [4, 3],
+      quality: 0.9,
+    });
+  }

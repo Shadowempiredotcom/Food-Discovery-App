@@ -6,7 +6,7 @@ import ProfileScreen from '@/screens/profile/ProfileScreen';
 import EditProfileScreen from '@/screens/profile/EditProfileScreen';
 import FollowersListScreen from '@/screens/profile/FollowersListScreen';
 import FollowingListScreen from '@/screens/profile/FollowingListScreen';
-import SavedPostsScreen from '@/screens/profile/SavedPostsScreen';
+import SavedPostsScreen from '@/screens/saved/SavedPostsScreen';
 
 const Stack = createStackNavigator<ProfileStackParamList>();
 

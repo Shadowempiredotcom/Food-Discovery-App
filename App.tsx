@@ -7,6 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AuthProvider } from '@/contexts/AuthContext';
 import { LocationProvider } from '@/contexts/LocationContext';
+import { FeedProvider } from '@/contexts/FeedContext';
 import AppNavigator from '@/navigation/AppNavigator';
 
 // Create a client for React Query
@@ -26,8 +27,10 @@ export default function App() {
         <NavigationContainer>
           <AuthProvider>
             <LocationProvider>
-              <AppNavigator />
-              <StatusBar style="auto" />
+              <FeedProvider>
+                <AppNavigator />
+                <StatusBar style="auto" />
+              </FeedProvider>
             </LocationProvider>
           </AuthProvider>
         </NavigationContainer>

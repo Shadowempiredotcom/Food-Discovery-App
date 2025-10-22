@@ -1,12 +1,12 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createStackNavigator } from '@react-navigation/stack';
 import { Ionicons } from '@expo/vector-icons';
 import { MainTabParamList } from '@/types';
 import { COLORS } from '@/constants';
 
-// Placeholder screens - will be implemented in subsequent tasks
-import NearbyFeedScreen from '@/screens/feed/NearbyFeedScreen';
-import DiscoveryFeedScreen from '@/screens/feed/DiscoveryFeedScreen';
+// Feed screens with enhanced navigation
+import FeedStackNavigator from './FeedStackNavigator';
 import CreatePostScreen from '@/screens/post/CreatePostScreen';
 import ProfileStackNavigator from './ProfileStackNavigator';
 import SettingsScreen from '@/screens/settings/SettingsScreen';
@@ -21,11 +21,8 @@ export default function MainTabNavigator() {
           let iconName: keyof typeof Ionicons.glyphMap;
 
           switch (route.name) {
-            case 'NearbyFeed':
-              iconName = focused ? 'location' : 'location-outline';
-              break;
-            case 'DiscoveryFeed':
-              iconName = focused ? 'compass' : 'compass-outline';
+            case 'FeedStack':
+              iconName = focused ? 'home' : 'home-outline';
               break;
             case 'CreatePost':
               iconName = focused ? 'add-circle' : 'add-circle-outline';
@@ -52,14 +49,9 @@ export default function MainTabNavigator() {
       })}
     >
       <Tab.Screen 
-        name="NearbyFeed" 
-        component={NearbyFeedScreen}
-        options={{ tabBarLabel: 'Nearby' }}
-      />
-      <Tab.Screen 
-        name="DiscoveryFeed" 
-        component={DiscoveryFeedScreen}
-        options={{ tabBarLabel: 'Discover' }}
+        name="FeedStack" 
+        component={FeedStackNavigator}
+        options={{ tabBarLabel: 'Home' }}
       />
       <Tab.Screen 
         name="CreatePost" 

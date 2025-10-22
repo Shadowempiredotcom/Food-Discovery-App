@@ -62,6 +62,8 @@ export interface FoodPost {
   comment_count: number;
   is_liked: boolean;
   is_saved: boolean;
+  cloudinary_public_id?: string;
+  cloudinary_url?: string;
 }
 
 export interface CreatePostData {
@@ -205,4 +207,87 @@ export interface NotificationPayload {
     user_id?: string;
     comment_id?: string;
   };
+}// Media Typ
+es
+export interface ImagePickerResult {
+  uri: string;
+  type: string;
+  name: string;
+}
+
+export interface ImageUploadResult {
+  url: string;
+  path: string;
+  publicUrl: string;
+}
+
+export interface ImageCompressionOptions {
+  quality: number;
+  maxWidth?: number;
+  maxHeight?: number;
+}
+
+export interface MediaUploadState {
+  isUploading: boolean;
+  uploadProgress: number;
+  error: string | null;
+}
+
+export interface ImageTransformOptions {
+  width?: number;
+  height?: number;
+  quality?: number;
+  format?: 'webp' | 'jpeg' | 'png';
+}
+
+export interface ImageMetadata {
+  name: string;
+  size: number;
+  created_at: string;
+  updated_at: string;
+  metadata: {
+    width?: number;
+    height?: number;
+    format?: string;
+  };
+}// Clou
+dinary Types
+export interface CloudinaryTransformOptions {
+  width?: number;
+  height?: number;
+  crop?: 'fill' | 'fit' | 'scale' | 'crop' | 'thumb' | 'limit' | 'pad';
+  quality?: number | 'auto';
+  format?: 'auto' | 'webp' | 'jpg' | 'png';
+  gravity?: 'auto' | 'center' | 'face' | 'faces';
+  radius?: number | 'max';
+  effect?: string;
+  overlay?: string;
+}
+
+export interface CloudinaryUploadResult {
+  public_id: string;
+  version: number;
+  signature: string;
+  width: number;
+  height: number;
+  format: string;
+  resource_type: string;
+  created_at: string;
+  tags: string[];
+  bytes: number;
+  type: string;
+  etag: string;
+  placeholder: boolean;
+  url: string;
+  secure_url: string;
+  access_mode: string;
+  original_filename: string;
+}
+
+export interface ResponsiveImageUrls {
+  thumbnail: string;
+  small: string;
+  medium: string;
+  large: string;
+  original: string;
 }
